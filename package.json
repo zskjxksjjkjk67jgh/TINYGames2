@@ -1,0 +1,23 @@
+{
+  "name": "tiny-games-site",
+  "version": "1.0.0",
+  "description": "Static Tiny Games site with optional build-time Roblox group data",
+  "main": "scripts/fetch-groups.js",
+  "scripts": {
+    "build-groups": "node scripts/fetch-groups.js",
+    "build-icons": "node scripts/generate-icons.js",
+    "dev": "vite",
+    "build": "vite build",
+    "vercel-build": "npm run build",
+    "start": "vite preview --port 3000"
+  },
+  "dependencies": {
+    "node-fetch": "^2.6.7",
+    "sharp": "^0.32.1",
+    "png-to-ico": "^1.1.0"
+  }
+  ,
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}

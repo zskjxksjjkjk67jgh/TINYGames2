@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="canonical" href="https://loxyblox.xyz/psx-db.html">
+  <meta property="og:url" content="https://loxyblox.xyz/psx-db.html">
+  <meta property="og:title" content="PSX Value List — TINY Games">
+  <title>PSX Value List — TINY Games</title>
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="manifest" href="assets/site.webmanifest.generated.json">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root{--bg:#0f1113;--card:#141517;--muted:#bdbdbd;--accent:#FFA500;--glass:rgba(255,255,255,0.03)}
+    body{background:var(--bg);color:#eee;font-family:Inter,system-ui,Arial,Helvetica,sans-serif;margin:0}
+    .container{max-width:1180px;margin:32px auto;padding:0 20px}
+    h1{color:var(--accent);margin:6px 0 18px}
+    .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+    .search{flex:1;min-width:200px}
+    .search input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:var(--card);color:#fff}
+    .select, .filters{display:flex;gap:8px}
+    .select select{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:var(--card);color:#fff}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.015),transparent);border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 6px 18px rgba(0,0,0,0.6);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+    .card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(0,0,0,0.7)}
+    .icon-wrap{width:100%;height:140px;display:flex;align-items:center;justify-content:center;background:var(--glass);border-radius:8px;margin-bottom:10px}
+    .icon-wrap img{max-width:92%;max-height:92%}
+    .meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .name{font-weight:700;color:#fff}
+    .type{font-size:13px;color:var(--muted)}
+    .power{background:rgba(0,0,0,0.25);padding:6px 10px;border-radius:8px;color:#fff;font-weight:700}
+    .rarity-badge{display:inline-block;padding:6px 8px;border-radius:999px;font-weight:700;color:#111;margin-top:8px}
+    .section-title{color:var(--accent);font-size:18px;font-weight:700;margin-top:24px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:8px}
+    .section-title:first-child{margin-top:0}
+    /* tooltip */
+    .card .hover-info{display:none}
+    /* modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;z-index:60}
+    .modal{background:rgba(20,20,20,0.98);border-radius:12px;max-width:920px;width:calc(100% - 40px);padding:18px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 20px 60px rgba(0,0,0,0.7)}
+    .modal-grid{display:grid;grid-template-columns:220px 1fr;gap:18px}
+    .modal .icon{width:100%;height:220px;background:var(--glass);display:flex;align-items:center;justify-content:center;border-radius:10px}
+    .modal h2{margin:0 0 8px;color:var(--accent)}
+    .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+    .pill{background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:8px;color:var(--muted)}
+    @media (max-width:720px){.modal-grid{grid-template-columns:1fr}.icon{height:160px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header style="display:flex;align-items:center;gap:16px;margin-bottom:12px;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:16px">
+        <img src="assets/tiny-games-logo.png" alt="TINY Games" style="width:64px;height:64px;object-fit:contain">
+        <div>
+          <h1>PSX Value List</h1>
+          <div style="color:#aaa;font-size:14px">Complete pet values, rarity, and availability</div>
+        </div>
+      </div>
+      <a href="index.html" style="padding:10px 16px;background:rgba(255,255,255,0.06);border-radius:8px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,0.06);transition:background .18s ease;font-weight:500">← Back</a>
+    </header>
+
+    <div class="controls">
+      <div class="search"><input id="q" placeholder="Search pets..." autocomplete="off"></div>
+      <div class="select">
+        <select id="filter-section"><option value="all">All Sections</option><option value="exclusive">Eggs Only</option><option value="huge">Huge Only</option><option value="titanic">Titanic Only</option></select>
+        <select id="sort-by"><option value="newest">Newest</option><option value="alpha">Alphabetical</option><option value="power">Power</option></select>
+      </div>
+    </div>
+
+    <div id="grid" class="grid" aria-live="polite"></div>
+
+    <div style="margin-top:18px;color:#999;font-size:13px">Tip: Click a card to view details. Replace <code>data/psx-assets.json</code> with your full JSON list later.</div>
+  </div>
+
+  <!-- modal placeholder -->
+  <div id="modal-root"></div>
+
+  <script src="scripts/psx-local.js"></script>
+</body>
+</html>

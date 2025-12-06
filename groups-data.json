@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2025-12-03T16:43:28.528Z",
+  "groups": [
+    {
+      "id": 33393216,
+      "name": "TINY Games Pet",
+      "memberCount": 37,
+      "description": "Meow 🐾",
+      "imageUrl": null
+    },
+    {
+      "id": 32765275,
+      "name": "TINY Games Uploads",
+      "memberCount": 194,
+      "description": "We make games! 🍊\r\n\r\nThanks for playing.",
+      "imageUrl": null
+    },
+    {
+      "id": 33393198,
+      "name": "TINY Games Super Fun",
+      "memberCount": 21,
+      "description": "Super fun! 😄🎆",
+      "imageUrl": null
+    },
+    {
+      "id": 33393206,
+      "name": "TINY Games Experimental",
+      "memberCount": 19,
+      "description": "This is where we try out cool ideas! 🔧✨",
+      "imageUrl": null
+    }
+  ]
+}
